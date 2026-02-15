@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Giveaways | Win Big Prizes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 30px 15px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Floating Background Animation */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .floating-bg span {
+            position: absolute;
+            font-size: 40px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px gold, 0 0 40px orange; }
+            to { text-shadow: 0 0 30px orange, 0 0 60px gold; }
+        }
+
+        .header h1 span {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 24px;
+            opacity: 0.95;
+            animation: slideInUp 1s;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        /* Countdown Timer */
+        .timer-container {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 30px;
+            margin-bottom: 50px;
+            text-align: center;
+            color: white;
+            border: 2px solid rgba(255,215,0,0.3);
+            animation: pulse 2s infinite;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .timer-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,140,0,0.2));
+            padding: 25px;
+            border-radius: 20px;
+            min-width: 140px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,215,0,0.5);
+            transform: scale(1);
+            transition: transform 0.3s;
+            animation: countdownPulse 1s infinite;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        @keyframes countdownPulse {
+            0%, 100% { box-shadow: 0 0 20px gold; }
+            50% { box-shadow: 0 0 40px orange; }
+        }
+
+        .countdown-item span {
+            font-size: 56px;
+            font-weight: bold;
+            display: block;
+            color: gold;
+            text-shadow: 0 0 30px rgba(255,215,0,0.8);
+            line-height: 1;
+        }
+
+        .countdown-item p {
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            color: white;
+        }
+
+        /* Winner Counter */
+        .winner-counter {
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 20px;
+            border-radius: 60px;
+            margin: 40px 0;
+            text-align: center;
+            color: #333;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.5);
+            animation: slideInLeft 1s, glowPulse 2s infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255,215,0,0.5); }
+            50% { box-shadow: 0 20px 50px rgba(255,215,0,0.8); }
+        }
+
+        .winner-counter span {
+            color: white;
+            font-size: 36px;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 20px;
+            border-radius: 40px;
+            margin: 0 10px;
+        }
+
+        /* Giveaway Grid */
+        .giveaway-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .giveaway-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+        }
+
+        .giveaway-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border-color: gold;
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #FF416C, #FF4B2B);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            z-index: 2;
+            animation: badgePulse 1.5s infinite;
+            box-shadow: 0 5px 20px rgba(255,75,43,0.5);
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* Product Image */
+        .card-image {
+            width: 100%;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card-image img {
+            max-width: 80%;
+            max-height: 200px;
+            object-fit: contain;
+            transition: transform 0.5s;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+        }
+
+        .giveaway-card:hover .card-image img {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card-header {
+            padding: 25px 20px 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-header h2 {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .card-header .prize {
+            font-size: 32px;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-body {
+            padding: 0 20px 20px;
+        }
+
+        .country-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            animation: slideInRight 0.5s;
+        }
+
+        .country-tag.germany {
+            background: linear-gradient(45deg, #000, #DD0000, #FFCE00);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .country-tag.usa {
+            background: linear-gradient(45deg, #002868, #BF0A30, #FFFFFF);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,40,104,0.3);
+        }
+
+        .prize-detail {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: rgba(102,126,234,0.05);
+            border-radius: 15px;
+            transition: all 0.3s;
+            animation: fadeInUp 0.5s;
+            animation-fill-mode: both;
+        }
+
+        .prize-detail:hover {
+            background: rgba(102,126,234,0.1);
+            transform: translateX(10px);
+        }
+
+        .prize-detail:nth-child(2) { animation-delay: 0.1s; }
+        .prize-detail:nth-child(3) { animation-delay: 0.2s; }
+        .prize-detail:nth-child(4) { animation-delay: 0.3s; }
+
+        .prize-detail .emoji {
+            font-size: 28px;
+            min-width: 45px;
+            text-align: center;
+            animation: bounce 2s infinite;
+        }
+
+        .prize-detail span:last-child {
+            color: #555;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s infinite;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            letter-spacing: 3px;
+        }
+
+        .btn.germany {
+            background: linear-gradient(45deg, #000, #DD0000);
+            color: #FFCE00;
+            box-shadow: 0 10px 25px rgba(221,0,0,0.4);
+        }
+
+        .btn.usa {
+            background: linear-gradient(45deg, #002868, #BF0A30);
+            color: white;
+            box-shadow: 0 10px 25px rgba(191,10,48,0.4);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 60px 0 40px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+        }
+
+        .badge-item {
+            text-align: center;
+            color: white;
+            animation: fadeInUp 1s;
+        }
+
+        .badge-item .emoji {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        .badge-item p {
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-top: 2px solid rgba(255,215,0,0.3);
+            font-size: 16px;
+        }
+
+        /* Animation Keyframes */
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 42px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+                padding: 12px 20px;
+            }
+
+            .countdown-item {
+                min-width: 70px;
+                padding: 15px;
+            }
+
+            .countdown-item span {
+                font-size: 32px;
+            }
+
+            .countdown-item p {
+                font-size: 12px;
+            }
+
+            .giveaway-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .winner-counter {
+                font-size: 18px;
+            }
+
+            .winner-counter span {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Animations -->
+    <div class="floating-bg">
+        <span style="top: 10%; left: 5%;">🎁</span>
+        <span style="top: 20%; right: 10%; animation-delay: 1s;">💰</span>
+        <span style="bottom: 30%; left: 15%; animation-delay: 2s;">🎮</span>
+        <span style="bottom: 15%; right: 20%; animation-delay: 1.5s;">📱</span>
+        <span style="top: 40%; left: 30%; animation-delay: 0.5s;">🛵</span>
+        <span style="bottom: 40%; right: 30%; animation-delay: 2.5s;">💎</span>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header animate__animated animate__fadeIn">
+            <h1>🎁 <span>MEGA</span> GIVEAWAYS 🎁</h1>
+            <div class="subtitle">Win Amazing Prizes - Limited Time Only!</div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="timer-container">
+            <div class="timer-title">⏰ GIVEAWAY ENDS IN:</div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span id="days">10</span>
+                    <p>DAYS</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="hours">12</span>
+                    <p>HOURS</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="minutes">30</span>
+                    <p>MINUTES</p>
+                </div>
+                <div class="countdown-item">
+                    <span id="seconds">45</span>
+                    <p>SECONDS</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Winner Counter -->
+        <div class="winner-counter animate__animated animate__pulse animate__infinite">
+            🏆 <span id="winnerCount">1,847</span> PEOPLE ALREADY CLAIMED 🏆
+        </div>
+
+        <!-- Giveaway Grid -->
+        <div class="giveaway-grid">
+            <!-- Card 1: Scooter + Voucher (Germany) -->
+            <div class="giveaway-card">
+                <div class="card-badge">🔥 HOT</div>
+                <div class="card-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3095/3095130.png" alt="Scooter">
+                </div>
+                <div class="card-header">
+                    <h2>Win a Scooter</h2>
+                    <div class="prize">+ €500 Voucher</div>
+                </div>
+                <div class="card-body">
+                    <span class="country-tag germany">🇩🇪 GERMANY ONLY</span>
+                    <div class="prize-detail">
+                        <span class="emoji">🛵</span>
+                        <span>Premium Electric Scooter</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">🎫</span>
+                        <span>€500 Mediamarkt Voucher</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">⚡</span>
+                        <span>Limited Stock Available</span>
+                    </div>
+                    <a href="https://smrturl.co/a/s004ca26f15/18552?s1=" class="btn germany" target="_blank">🎁 CLAIM NOW</a>
+                </div>
+            </div>
+
+            <!-- Card 2: iPhone 17 (Germany) -->
+            <div class="giveaway-card">
+                <div class="card-badge">✨ NEW</div>
+                <div class="card-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2268/2268770.png" alt="iPhone 17">
+                </div>
+                <div class="card-header">
+                    <h2>iPhone 17</h2>
+                    <div class="prize">Latest Model</div>
+                </div>
+                <div class="card-body">
+                    <span class="country-tag germany">🇩🇪 GERMANY ONLY</span>
+                    <div class="prize-detail">
+                        <span class="emoji">📱</span>
+                        <span>Apple iPhone 17</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">🎨</span>
+                        <span>Choice of Color</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">📦</span>
+                        <span>Free Shipping</span>
+                    </div>
+                    <a href="https://smrturl.co/a/s004ca26f15/15714?s1=" class="btn germany" target="_blank">📱 CLAIM NOW</a>
+                </div>
+            </div>
+
+            <!-- Card 3: $1000 Coke vs Pepsi (US) -->
+            <div class="giveaway-card">
+                <div class="card-badge">🥤 POPULAR</div>
+                <div class="card-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Coke vs Pepsi">
+                </div>
+                <div class="card-header">
+                    <h2>$1,000</h2>
+                    <div class="prize">Coke vs Pepsi</div>
+                </div>
+                <div class="card-body">
+                    <span class="country-tag usa">🇺🇸 USA ONLY</span>
+                    <div class="prize-detail">
+                        <span class="emoji">🥤</span>
+                        <span>$1,000 Cash Prize</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">🏆</span>
+                        <span>Choose Your Favorite</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">⚡</span>
+                        <span>Instant Entry</span>
+                    </div>
+                    <a href="https://smrturl.co/a/s004ca26f15/18396?s1=" class="btn usa" target="_blank">💰 CLAIM NOW</a>
+                </div>
+            </div>
+
+            <!-- Card 4: $50K (US) -->
+            <div class="giveaway-card">
+                <div class="card-badge">💎 MEGA</div>
+                <div class="card-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="$50K Cash">
+                </div>
+                <div class="card-header">
+                    <h2>$50,000</h2>
+                    <div class="prize">Grand Prize</div>
+                </div>
+                <div class="card-body">
+                    <span class="country-tag usa">🇺🇸 USA ONLY</span>
+                    <div class="prize-detail">
+                        <span class="emoji">💵</span>
+                        <span>$50,000 Cash</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">🏦</span>
+                        <span>Bank Transfer</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">⚡</span>
+                        <span>3 Winners</span>
+                    </div>
+                    <a href="https://smrturl.co/a/s004ca26f15/18251?s1=" class="btn usa" target="_blank">💎 CLAIM NOW</a>
+                </div>
+            </div>
+
+            <!-- Card 5: $1000 iPhone 17 (US) -->
+            <div class="giveaway-card">
+                <div class="card-badge">📱 LIMITED</div>
+                <div class="card-image">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2268/2268770.png" alt="iPhone 17">
+                </div>
+                <div class="card-header">
+                    <h2>$1,000 iPhone 17</h2>
+                    <div class="prize">Special Edition</div>
+                </div>
+                <div class="card-body">
+                    <span class="country-tag usa">🇺🇸 USA ONLY</span>
+                    <div class="prize-detail">
+                        <span class="emoji">📱</span>
+                        <span>iPhone 17 + $1,000</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">🎁</span>
+                        <span>Exclusive Bundle</span>
+                    </div>
+                    <div class="prize-detail">
+                        <span class="emoji">⚡</span>
+                        <span>10 Winners</span>
+                    </div>
+                    <a href="https://smrturl.co/a/s004ca26f15/17989?s1=" class="btn usa" target="_blank">📱 CLAIM NOW</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges">
+            <div class="badge-item">
+                <span class="emoji">🔒</span>
+                <p>Secure Entry</p>
+            </div>
+            <div class="badge-item">
+                <span class="emoji">⚡</span>
+                <p>Instant Claim</p>
+            </div>
+            <div class="badge-item">
+                <span class="emoji">✅</span>
+                <p>Verified</p>
+            </div>
+            <div class="badge-item">
+                <span class="emoji">🎁</span>
+                <p>Real Prizes</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 Mega Giveaways. All rights reserved.</p>
+            <p style="font-size: 14px; margin-top: 15px; opacity: 0.8;">⚠️ Only for Germany and USA residents. Terms and conditions apply.</p>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function startCountdown() {
+            const countdownDate = new Date();
+            countdownDate.setDate(countdownDate.getDate() + 10);
+            
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+            
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        startCountdown();
+
+        // Animated Winner Counter
+        function animateWinnerCounter() {
+            const winnerSpan = document.getElementById('winnerCount');
+            let count = 1847;
+            
+            setInterval(() => {
+                const increase = Math.floor(Math.random() * 10) + 1;
+                count += increase;
+                winnerSpan.textContent = count.toLocaleString();
+                
+                // Add flash effect
+                winnerSpan.style.transform = 'scale(1.2)';
+                setTimeout(() => {
+                    winnerSpan.style.transform = 'scale(1)';
+                }, 200);
+            }, 5000);
+        }
+
+        animateWinnerCounter();
+
+        // Click Tracking
+        document.querySelectorAll('.btn').forEach((btn, index) => {
+            btn.addEventListener('click', function(e) {
+                console.log(`🎯 Giveaway ${index + 1} clicked: ${this.href}`);
+            });
+        });
+
+        // Add animation classes on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                }
+            });
+        });
+
+        document.querySelectorAll('.giveaway-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
